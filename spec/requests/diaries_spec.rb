@@ -124,6 +124,11 @@ RSpec.describe "わたしの轍（PR1：前の日に書く①〜③）", type: :
       expect(response.body).to include("轍はまだありません")
     end
 
+    it "一覧から今日の轍へ1回で行ける（使い勝手の点検 6）" do
+      get diaries_path
+      expect(response.body).to include("今日の轍を書く", diary_path(Date.current))
+    end
+
     it "他人の轍は一覧に出ない" do
       create(:user).diaries.create!(diary_on: Date.current, word: "他人の一言")
       get diaries_path

@@ -8,10 +8,14 @@
   <h1 class="mandala-page__title">👣 わたしの<ruby>轍<rt class="wadachi__ruby">わだち</rt></ruby></h1>
   <p class="wadachi__lead">1日に1本ずつ、わたしの通った跡が残ります。1行を押すと、その日の轍が開きます。</p>
 
-  <p><%= link_to "＋ 明日の轍を書く", diary_path(Date.tomorrow), class: "button button--primary" %></p>
+  <%# 朝に初めて開いた人のために、今日の分へも1回で行けるようにする（使い勝手の点検 6） %>
+  <p class="wadachi__buttons">
+    <%= link_to "今日の轍を書く", diary_path(Date.current), class: "button button--primary" %>
+    <%= link_to "＋ 明日の轍を書く", diary_path(Date.tomorrow), class: "button button--secondary" %>
+  </p>
 
   <% if @diaries.empty? %>
-    <p>轍はまだありません。「明日の轍を書く」から始めましょう。</p>
+    <p>轍はまだありません。朝なら「今日の轍を書く」、夜なら「明日の轍を書く」から始めましょう。</p>
   <% else %>
     <ul class="wadachi-list">
       <% @diaries.each do |diary| %>
