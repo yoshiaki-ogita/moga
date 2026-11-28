@@ -14,5 +14,11 @@ RSpec.describe "StaticPages", type: :request do
       expect(response.body).to include("曼荼羅の見本")
       expect(response.body).to include("毎日、課題と記録を1行残す")
     end
+
+    it "TOP の言葉は「大窓」「小窓」にそろい、「局面」は出ない（使い勝手の点検 1）" do
+      get root_path
+      expect(response.body).to include("8つの大窓と64の小窓", "進んだ大窓です")
+      expect(response.body).not_to include("局面")
+    end
   end
 end
