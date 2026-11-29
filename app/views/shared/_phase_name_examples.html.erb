@@ -1,0 +1,9 @@
+<%# 大窓の名前の例（#186）。言葉は MandalaHelper::PHASE_NAME_EXAMPLES の1か所 %>
+<div class="phase-examples">
+  <p class="phase-examples__lead">どんな名前でもかまいません。たとえば</p>
+  <ul class="phase-examples__list">
+    <% MandalaHelper::PHASE_NAME_EXAMPLES.each do |purpose, names| %>
+      <li><%= purpose %>　<span class="phase-examples__names">例：<%= names %></span></li>
+    <% end %>
+  </ul>
+</div>
