@@ -22,7 +22,7 @@ RSpec.describe "現在地（パンくず #31）", type: :request do
 
   it "大窓・小窓・直す画面のどれにも、Home へ戻るリンクと現在地がある" do
     {
-      phase_path(phase) => "A 局面A",
+      phase_path(phase) => "A 大窓A",
       edit_phase_path(phase) => "名前を直す",
       new_phase_window_path(phase) => "小窓を作る",
       window_path(window) => "窓1 労働基準法",

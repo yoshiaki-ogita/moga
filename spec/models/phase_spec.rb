@@ -3,10 +3,18 @@ require "rails_helper"
 RSpec.describe Phase, type: :model do
   let(:user) { create(:user) }
 
-  it "利用者を登録すると、大窓 A〜H が「局面A」〜「局面H」の名前で8つできる" do
+  it "利用者を登録すると、大窓 A〜H が「大窓A」〜「大窓H」の名前で8つできる" do
     expect(user.phases.order(:code).pluck(:code, :name)).to eq(
-      Phase::CODES.map { |code| [ code, "局面#{code}" ] }
+      Phase::CODES.map { |code| [ code, "大窓#{code}" ] }
     )
+  end
+
+  it "仮の名前のままかどうかが分かる（#186）" do
+    phase = user.phases.find_by(code: "A")
+    expect(Phase.default_name("A")).to eq("大窓A")
+    expect(phase.default_name?).to be true
+    phase.update!(name: "社労士受験合格")
+    expect(phase.default_name?).to be false
   end
 
   it "ensure_default_phases を何度呼んでも、大窓は8つより増えない" do

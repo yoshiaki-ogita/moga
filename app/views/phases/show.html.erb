@@ -5,9 +5,10 @@
   <%= breadcrumb(["Home", home_path], "#{@phase.code} #{@phase.name}") %>
 
   <h1 class="mandala-page__title"><%= @phase.code %> <%= @phase.name %></h1>
-  <%# まだ最初の仮の名前（局面A など）のときは、名前をつけるよう声をかける %>
-  <% if @phase.name == "局面#{@phase.code}" %>
+  <%# まだ最初の仮の名前（大窓A など）のときは、名前をつけるよう声をかけ、例を3つ見せる（#186） %>
+  <% if @phase.default_name? %>
     <p>ここにあなたの夢の名前をつけましょう。</p>
+    <%= render "shared/phase_name_examples" %>
   <% end %>
   <p><%= link_to "この大窓の名前を直す", edit_phase_path(@phase) %></p>
 

@@ -12,6 +12,8 @@ RSpec.describe "大窓の名前の編集（#13）", type: :request do
     get edit_phase_path(phase)
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("大窓 A の名前")
+    # 名前の例を3種類（#186 SPF のご意見）
+    expect(response.body).to include("例：目標を達成するため（資格取得、マラソン完走）／日々の生活を守るため（健康、家計、家族）／何か特定のことに取り組むため（地域の防災、美術、学び直し）")
   end
 
   it "名前を変えると、Home の表示も変わる" do
@@ -21,7 +23,7 @@ RSpec.describe "大窓の名前の編集（#13）", type: :request do
 
     get home_path
     expect(response.body).to include("社労士受験合格")
-    expect(response.body).not_to include("局面A")
+    expect(response.body).not_to include("大窓A")
   end
 
   it "記号（A〜H）は変えられない" do
@@ -33,7 +35,7 @@ RSpec.describe "大窓の名前の編集（#13）", type: :request do
     patch phase_path(phase), params: { phase: { name: "" } }
     expect(response).to have_http_status(:unprocessable_content)
     expect(response.body).to include("大窓の名前を入力してください")
-    expect(phase.reload.name).to eq("局面A")
+    expect(phase.reload.name).to eq("大窓A")
   end
 
   it "他人の大窓は編集できない" do
@@ -43,7 +45,7 @@ RSpec.describe "大窓の名前の編集（#13）", type: :request do
 
     patch phase_path(other_phase), params: { phase: { name: "乗っ取り" } }
     expect(response).to have_http_status(:not_found)
-    expect(other_phase.reload.name).to eq("局面A")
+    expect(other_phase.reload.name).to eq("大窓A")
   end
 
   it "ログインしていなければ編集できない" do

@@ -16,7 +16,7 @@ RSpec.describe "Sessions（ログイン・ログアウト）", type: :request do
       post login_path, params: { email: "taro@example.com", password: "password123" }
       expect(response).to redirect_to(home_path)
       follow_redirect!
-      expect(response.body).to include("moga太郎").and include("局面A")
+      expect(response.body).to include("moga太郎").and include("大窓A")
     end
 
     it "パスワードが違うとログインできない" do

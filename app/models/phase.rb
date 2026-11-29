@@ -1,5 +1,10 @@
-# 大窓（局面）。1人の利用者に A〜H の8つ
+# 大窓。1人の利用者に A〜H の8つ
 class Phase < ApplicationRecord
+  # 登録した直後の仮の名前（例：大窓A）。名前の決まりはここ1か所（#186）
+  def self.default_name(code)
+    "大窓#{code}"
+  end
+
   CODES = %w[A B C D E F G H].freeze
 
   belongs_to :user
@@ -9,6 +14,11 @@ class Phase < ApplicationRecord
   validates :name, presence: true, length: { maximum: 30 }
   # 「なぜ そこへ向かうのか」のメモ（#145）。空でもよい
   validates :memo, length: { maximum: 1000 }
+
+  # まだ仮の名前のままか（名前をつけるよう声をかけるため）
+  def default_name?
+    name == self.class.default_name(code)
+  end
 
   # 大窓の進捗率（#28）＝中の小窓の進捗率の平均。小窓が1つもなければ 0
   def progress_rate
