@@ -76,7 +76,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
-  max-width: 240px;
+  max-width: 300px;
   margin: 0 auto 8px;
 }
 
@@ -91,6 +91,19 @@
   background: color-mix(in srgb, #1565c0 calc(var(--pct) * 1%), #fff);
   font-size: 0.9rem;
   color: #0d3c61;
+  flex-direction: column;
+  padding: 4px;
+  text-align: center;
+}
+
+/* 見本のマスのテーマ名（#185）。長い名前も枠からはみ出さないよう小さめに */
+.top-sample__name {
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.top-sample__pct {
+  font-weight: bold;
 }
 
 .top-sample__cell--dark {
@@ -107,7 +120,19 @@
 
 .top-sample__note {
   font-size: 0.85rem;
+  margin: 0 0 8px;
+}
+
+/* 数え方の例を1行（#185） */
+.top-sample__example {
+  font-size: 0.9rem;
   margin: 0 0 32px;
+}
+
+/* 名前の由来（#184） */
+.top__origin {
+  line-height: 1.8;
+  margin: 0 0 16px;
 }
 
 .top-steps {
