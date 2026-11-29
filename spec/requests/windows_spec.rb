@@ -87,7 +87,7 @@ RSpec.describe "小窓の詳細（#16）", type: :request do
   it "パンくずに Home ＞ 大窓 ＞ 小窓 が出る" do
     window = phase.windows.create!(number: 1, title: "労働基準法")
     get window_path(window)
-    expect(response.body).to include("A 局面A", "窓1 労働基準法", home_path)
+    expect(response.body).to include("A 大窓A", "窓1 労働基準法", home_path)
   end
 
   it "他人の小窓は開けない" do

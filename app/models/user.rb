@@ -4,7 +4,7 @@ class User < ApplicationRecord
   # 二段階認証（守り2）。中身は app/models/concerns/two_factor.rb
   include TwoFactor
 
-  # 大窓（局面）A〜H。利用者を消すと大窓も一緒に消える
+  # 大窓 A〜H。利用者を消すと大窓も一緒に消える
   has_many :phases, dependent: :destroy
   has_many :windows, through: :phases
   has_many :plans, through: :windows
@@ -60,11 +60,11 @@ class User < ApplicationRecord
     (progress_rate * 100).round
   end
 
-  # 足りない大窓だけを「局面A」〜「局面H」の仮の名前で作る（何度呼んでも8つより増えない）
+  # 足りない大窓だけを「大窓A」〜「大窓H」の仮の名前で作る（何度呼んでも8つより増えない）
   def ensure_default_phases
     existing = phases.pluck(:code)
     (Phase::CODES - existing).each do |code|
-      phases.create!(code: code, name: "局面#{code}")
+      phases.create!(code: code, name: Phase.default_name(code))
     end
   end
 

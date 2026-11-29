@@ -24,7 +24,7 @@ RSpec.describe "Users（ユーザー登録）", type: :request do
       expect { post users_path, params: valid_params }.to change(User, :count).by(1)
       expect(response).to redirect_to(home_path)
       follow_redirect!
-      expect(response.body).to include("moga太郎").and include("局面A")
+      expect(response.body).to include("moga太郎").and include("大窓A")
     end
 
     it "同じメールアドレスでは登録できない" do

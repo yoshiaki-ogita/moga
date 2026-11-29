@@ -12,10 +12,10 @@ RSpec.describe "MOGA の主な流れ", type: :system do
     click_button "登録する"
     expect(page).to have_content("現在地：Home")
     expect(page).to have_content("全体の進捗率")
-    expect(page).to have_link("局面A")
+    expect(page).to have_link("大窓A")
 
     # 2. 大窓の名前をつける
-    click_link "局面A"
+    click_link "大窓A"
     click_link "この大窓の名前を直す"
     fill_in "phase_name", with: "社労士"
     click_button "保存する"
