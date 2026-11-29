@@ -16,6 +16,13 @@ RSpec.describe "使い方の画面（#115）", type: :request do
                                      "松任谷由実さんの『春よ、来い』を口ずさみながら")
   end
 
+  it "MOGA という名前の由来がある（#184 SPF のご意見）" do
+    get guide_path
+    expect(response.body).to include("MOGA という名前", "MOGA は Make Ogita Great Again の頭文字です。",
+                                     "だから ◯ の中は、あなたです。", "30代で思いがけず職を失った人",
+                                     "就職氷河期を生きてきた50代の人")
+  end
+
   it "年齢を問わず届けたい人への言葉がある" do
     get guide_path
     expect(response.body).to include("MOGA は、年齢を問いません。", "就職氷河期世代の方",

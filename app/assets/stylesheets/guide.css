@@ -150,13 +150,50 @@
   margin: 4px 0;
 }
 
-.first-step__example {
+/* 大窓の名前の例（#186）。Home の「最初の一歩」と大窓の画面で使う */
+.phase-examples {
+  margin: 8px 0;
+  text-align: left;
+}
+
+.phase-examples__lead {
+  margin: 0 0 4px;
+}
+
+.phase-examples__list {
+  margin: 0;
+  padding-left: 1.4em;
+  line-height: 1.8;
+}
+
+.phase-examples__names,
+.phase-examples__line {
   color: #4a6a8a;
   font-size: 0.95rem;
 }
 
 .first-step__guide {
   margin-top: 8px;
+}
+
+/* 名前の由来（#184）。守りの注意と同じ落ち着いた囲み */
+.guide__origin {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border-left: 4px solid #6baed6;
+  background: #f4f9fd;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.guide__origin-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #08306b;
+}
+
+.guide__origin p {
+  margin: 4px 0;
 }
 
 /* 大切な記録を守るための注意（2026-11-23 守り6）。呼びかけの段落と同じ落ち着いた色で */
