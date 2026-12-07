@@ -10,6 +10,7 @@ ja:
       diary: 轍
       diary_plan: 行動予定
       review: 振り返り
+      summary: 総括
     attributes:
       user:
         name: 名前
@@ -53,6 +54,10 @@ ja:
         word: 一言
         summary: 振り返り
         next_goal: 次の期間へ
+      summary:
+        span: 期間の長さ
+        ends_on: 総括した日
+        body: 総括の文章
       diary/diary_plans:
         starts_at: 行動予定の始まり
         ends_at: 行動予定の終わり
