@@ -172,6 +172,9 @@
     </div>
   <% end %>
 
+  <%# 1年前の今日（成長する記録 段1） %>
+  <%= render "year_ago", year_ago: @year_ago %>
+
   <p class="wadachi__closing">ちょっとした成長でも、わずかな成長でもあなた自身のもの！<br>最後はプラスの言葉で締めましょう！</p>
   <p><%= link_to "わたしの轍の一覧へ", diaries_path %></p>
 </main>

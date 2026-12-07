@@ -1,0 +1,63 @@
+<%# 1年前の今日（成長する記録 段1）。手書きの10年日記のように、同じ日の1年前を読み返す %>
+<section class="wadachi-year-ago" aria-labelledby="year-ago-title">
+  <h2 id="year-ago-title" class="wadachi-year-ago__title">📖 1年前の今日　<%= year_ago.date_label %></h2>
+  <% if year_ago.empty? %>
+    <p class="wadachi-year-ago__empty">1年前の今日の記録は、まだありません。今日書いたことが、来年の今日ここに出てきます。</p>
+  <% else %>
+    <% if (diary = year_ago.diary) %>
+      <% if diary.word.present? %>
+        <p class="wadachi-year-ago__word">「<%= diary.word %>」</p>
+      <% end %>
+      <% if diary.must_do.present? %>
+        <p><strong>今日必ずやること：</strong><%= simple_format(diary.must_do, {}, wrapper_tag: "span") %></p>
+      <% end %>
+      <% if diary.diary_plans.any? %>
+        <p class="wadachi-year-ago__label">行動予定</p>
+        <ul class="wadachi-year-ago__list">
+          <% diary.sorted_plans.each do |plan| %>
+            <li><%= plan.time_label %>　<%= plan.window_code %> <%= plan.window.title %><% if plan.memo.present? %>「<%= plan.memo %>」<% end %><% if plan.outcome.present? %>　<%= DiaryPlan::OUTCOMES[plan.outcome] %><% end %></li>
+          <% end %>
+        </ul>
+      <% end %>
+      <% if year_ago.grades.any? %>
+        <p class="wadachi-year-ago__label">評価</p>
+        <ul class="wadachi-year-ago__list">
+          <% year_ago.grades.each do |label, grade, comment| %>
+            <li><%= label %>：<%= grade %><% if comment.present? %>（<%= comment %>）<% end %></li>
+          <% end %>
+        </ul>
+      <% end %>
+      <% if year_ago.redos.any? %>
+        <p class="wadachi-year-ago__label">やり直せるなら</p>
+        <ul class="wadachi-year-ago__list">
+          <% year_ago.redos.each do |redo_text| %>
+            <li><%= redo_text %></li>
+          <% end %>
+        </ul>
+      <% end %>
+      <% if year_ago.confidences.any? %>
+        <p class="wadachi-year-ago__label">自信を育てた出来事</p>
+        <ul class="wadachi-year-ago__list">
+          <% year_ago.confidences.each do |label, text| %>
+            <li><%= label %>　<%= text %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
+    <% if year_ago.entries.any? %>
+      <p class="wadachi-year-ago__label">小窓の記録</p>
+      <ul class="wadachi-year-ago__list">
+        <% year_ago.entries.each do |entry| %>
+          <% window = entry.window %>
+          <li>
+            <%= link_to "#{window.phase.code}#{window.number} #{window.title}", window_path(window) %>
+            <% if entry.title.present? %>「<%= entry.title %>」<% end %>
+            <% if window.achievement_rate? %>　やった数 <%= entry.attempted_count %>・できた数 <%= entry.achieved_count %><% end %>
+            <% if entry.body.present? %><br><span class="wadachi-year-ago__body"><%= entry.body %></span><% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+    <p class="wadachi-year-ago__note">一年前は、こうだったのか！　今日のあなたと比べてみましょう。</p>
+  <% end %>
+</section>

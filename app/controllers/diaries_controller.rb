@@ -35,6 +35,8 @@ class DiariesController < ApplicationController
 
   # 入力画面の準備：空の行を足し、小窓の選び方（大窓ごとのまとまり）を用意する
   def prepare_form
+    # 1年前の今日（成長する記録 段1）：同じ日の1年前の轍と小窓の記録
+    @year_ago = YearAgoDay.new(current_user, @diary.diary_on)
     # 小窓と大窓をまとめて読む（円グラフの色・記号で1行ずつ読みに行かない）
     ActiveRecord::Associations::Preloader.new(
       records: [ @diary ], associations: { diary_plans: { window: :phase } }
