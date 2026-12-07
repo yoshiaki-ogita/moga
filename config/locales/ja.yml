@@ -9,6 +9,7 @@ ja:
       entry: 記録
       diary: 轍
       diary_plan: 行動予定
+      review: 振り返り
     attributes:
       user:
         name: 名前
@@ -46,6 +47,12 @@ ja:
         joy: 今日嬉しかったこと
         growth: 成長したこと、上達したこと
         thanks: 「ありがとう！」と言った、言われたこと
+      review:
+        kind: 期間の長さ
+        starts_on: 期間の始まり
+        word: 一言
+        summary: 振り返り
+        next_goal: 次の期間へ
       diary/diary_plans:
         starts_at: 行動予定の始まり
         ends_at: 行動予定の終わり
