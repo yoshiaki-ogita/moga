@@ -37,6 +37,12 @@ Rails.application.routes.draw do
 
   # わたしの轍（真ん中の丸から開く毎日の日誌）。日付で開く（例：/diaries/2026-11-17）
   resources :diaries, only: %i[index show update], param: :date
+  # 振り返り（成長する記録 段2）：週・月・四半期・半年・1年。日付は期間の始まりの日（例：/reviews/month/2026-12-01）
+  get "reviews", to: "reviews#index", as: :reviews
+  constraints kind: /week|month|quarter|half|year/ do
+    get "reviews/:kind/:date", to: "reviews#show", as: :review
+    patch "reviews/:kind/:date", to: "reviews#update"
+  end
   # △ できなかった予定を、明日の轍へ写す（#123）
   post "diary_plans/:id/carry", to: "diary_plans#carry", as: :carry_diary_plan
 

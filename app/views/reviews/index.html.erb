@@ -1,0 +1,40 @@
+<% content_for(:title, "振り返り｜MOGA") %>
+
+<main class="mandala-page">
+  <%= breadcrumb(["Home", home_path], ["わたしの轍", diaries_path], "振り返り") %>
+
+  <h1 class="mandala-page__title">📈 振り返り</h1>
+  <%= render "shared/growth_phrase" %>
+  <p class="wadachi__lead">轍と小窓の記録から、期間ごとの数字を自動で数えます。前の期間・前年の同じ期間と並べて見比べ、あなたの言葉で振り返りを残しましょう。</p>
+
+  <ul class="review-menu">
+    <% @periods.each do |period| %>
+      <% review = @reviews[[period.kind, period.starts_on]] %>
+      <li>
+        <%= link_to review_path(period.kind, period), class: "review-menu__row" do %>
+          <span class="review-menu__kind"><%= period.kind_label %></span>
+          <span class="review-menu__label"><%= period.label %></span>
+          <span class="review-menu__word"><%= review&.word.presence || "（一言はまだありません）" %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <% if @written.any? %>
+    <h2 class="review-heading">これまでに書いた振り返り</h2>
+    <ul class="review-menu">
+      <% @written.each do |review| %>
+        <% period = review.period %>
+        <li>
+          <%= link_to review_path(period.kind, period), class: "review-menu__row" do %>
+            <span class="review-menu__kind"><%= period.kind_label %></span>
+            <span class="review-menu__label"><%= period.label %></span>
+            <span class="review-menu__word"><%= review.word.presence || "（一言なし）" %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <p><%= link_to "わたしの轍の一覧へ", diaries_path %></p>
+</main>

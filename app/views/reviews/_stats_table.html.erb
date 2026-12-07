@@ -1,0 +1,46 @@
+<%# 前の期間・この期間・前年の同じ期間を横に並べる（数字は毎回、記録から数える） %>
+<div class="review-table__wrap">
+  <table class="review-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <% columns.each do |name, stats| %>
+          <th scope="col" class="<%= 'review-table__this' if name == 'この期間' %>"><%= name %><br><small><%= stats.period.short_label %></small></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">轍を書いた日</th>
+        <% columns.each do |_name, stats| %>
+          <td><span class="review-table__item"><%= stats.written_days %>日<% if stats.written_percent %> ／ <%= stats.elapsed_days %>日</span><br>（<%= stats.written_percent %>%）<% end %></td>
+        <% end %>
+      </tr>
+      <tr>
+        <th scope="row">寝る前まで書いた日</th>
+        <% columns.each do |_name, stats| %>
+          <td><%= stats.evening_days %>日</td>
+        <% end %>
+      </tr>
+      <tr>
+        <th scope="row">今日は全体で？<br><small>a〜e の日数</small></th>
+        <% columns.each do |_name, stats| %>
+          <td><%= safe_join(stats.overall_grades.map { |grade, count| tag.span("#{grade} #{count}", class: "review-table__item") }, " ") %></td>
+        <% end %>
+      </tr>
+      <tr>
+        <th scope="row">行動予定の実際</th>
+        <% columns.each do |_name, stats| %>
+          <td><span class="review-table__item">◎ <%= stats.outcomes["kept"] %></span> <span class="review-table__item">○ <%= stats.outcomes["shifted"] %></span> <span class="review-table__item">△ <%= stats.outcomes["missed"] %></span><% if stats.done_percent %><br>◎と○で <%= stats.done_percent %>%<% end %></td>
+        <% end %>
+      </tr>
+      <tr>
+        <th scope="row">小窓の記録</th>
+        <% columns.each do |_name, stats| %>
+          <% totals = stats.entry_totals %>
+          <td><%= totals[:count] %>件<% if totals[:attempted].positive? %><br>やった数 <%= totals[:attempted] %><br>できた数 <%= totals[:achieved] %><br>（<%= stats.achieved_percent %>%）<% end %></td>
+        <% end %>
+      </tr>
+    </tbody>
+  </table>
+</div>
