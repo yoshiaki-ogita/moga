@@ -32,5 +32,6 @@ RSpec.configure do |config|
     PasswordsController::RATE_LIMIT_STORE.clear
     TwoFactorsController::RATE_LIMIT_STORE.clear
     TwoFactorLoginsController::RATE_LIMIT_STORE.clear
+    UsersController::RATE_LIMIT_STORE.clear
   end
 end
