@@ -255,3 +255,22 @@
 .tf-notice p {
   margin: 0;
 }
+
+/* 成長する記録（2026-12-07 作者が追加） */
+.guide__growth {
+  margin: 24px 0;
+  padding: 16px;
+  border: 2px solid #90caf9;
+  border-radius: 12px;
+}
+
+.guide__growth-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.guide__growth-list {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.8;
+}

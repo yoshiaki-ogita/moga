@@ -49,6 +49,21 @@
     </li>
   </ol>
 
+  <%# 成長する記録（2026-12-07 作者が追加）。作者の言葉は1字も変えない %>
+  <section class="guide__growth">
+    <h2 class="guide__growth-title">成長する記録 ― 振り返り、総括していく</h2>
+    <%= render "shared/growth_phrase" %>
+    <ul class="guide__growth-list">
+      <li>📖 <strong>1年前の今日</strong>：轍の1日の画面の下に、1年前の同じ日の轍と小窓の記録が出ます。</li>
+      <li>📈 <strong>振り返り</strong>：週・月・四半期・半年・1年ごとに、数字を前の期間・前年の同じ期間と並べ、あなたの言葉で振り返ります。</li>
+      <li>📄 <strong>記録の書き出し</strong>：期間の記録を1つの文章にまとめ、AI に総括を頼めます。</li>
+      <li>📜 <strong>総括</strong>：半年・1年・3年・5年・10年の総括を残し、大窓F（私の現在・過去・未来）に並べます。</li>
+    </ul>
+    <% if logged_in? %>
+      <p><%= link_to "振り返りへ", reviews_path %>　<%= link_to "総括の置き場へ", summaries_path %></p>
+    <% end %>
+  </section>
+
   <p class="guide__closing">あなたを再び偉大に！　あなたを再び元気に！<br>あなたのそばに、また春よ、来い！</p>
 
   <%# 年齢を問わず届けたい人（2026-11-20 作者の願い） %>
