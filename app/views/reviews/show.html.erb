@@ -1,0 +1,82 @@
+<% content_for(:title, "#{@period.label}の振り返り｜MOGA") %>
+
+<main class="mandala-page">
+  <%= breadcrumb(["Home", home_path], ["わたしの轍", diaries_path], ["振り返り", reviews_path], @period.label) %>
+
+  <%# 週・月・四半期・半年・1年を切り替える（この期間の始まりの日を含む期間へ） %>
+  <nav class="review-kinds" aria-label="期間の長さ">
+    <% ReviewPeriod::KINDS.each do |kind, label| %>
+      <% if kind == @period.kind %>
+        <span class="review-kinds__current" aria-current="page"><%= label %></span>
+      <% else %>
+        <%= link_to label, review_path(kind, ReviewPeriod.new(kind, @period.starts_on)) %>
+      <% end %>
+    <% end %>
+  </nav>
+
+  <nav class="wadachi-day" aria-label="期間を移る">
+    <%= link_to "◀ 前の#{@period.kind_label}", review_path(@period.kind, @period.previous) %>
+    <h1 class="wadachi-day__title"><%= @period.label %>の振り返り</h1>
+    <%= link_to "次の#{@period.kind_label} ▶", review_path(@period.kind, @period.following) %>
+  </nav>
+  <p class="wadachi-day__today"><%= @period.starts_on.strftime("%Y年%-m月%-d日") %>〜<%= @period.ends_on.strftime("%Y年%-m月%-d日") %>（<%= @period.days %>日間）</p>
+
+  <section class="wadachi-section">
+    <h2>数字で見る（前の期間・前年の同じ期間と比べる）</h2>
+    <p class="wadachi-section__hint">轍と小窓の記録から自動で数えます。記録を直せば、数字も直ります。今の期間は今日までの日数で数えます。</p>
+    <%= render "stats_table", columns: @columns %>
+  </section>
+
+  <section class="wadachi-section">
+    <h2>この期間の一言集</h2>
+    <% if @stats.words.any? %>
+      <ul class="review-words">
+        <% @stats.words.each do |date_label, word| %>
+          <li><span class="review-words__date"><%= date_label %></span>「<%= word %>」</li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="wadachi-section__hint">この期間の「今日の一言」は、まだありません。</p>
+    <% end %>
+  </section>
+
+  <% if @year_ago_review && (@year_ago_review.word.present? || @year_ago_review.summary.present? || @year_ago_review.next_goal.present?) %>
+    <section class="wadachi-year-ago">
+      <h2 class="wadachi-year-ago__title">📖 1年前の同じ期間の振り返り（<%= @period.year_ago.label %>）</h2>
+      <% if @year_ago_review.word.present? %><p class="wadachi-year-ago__word">「<%= @year_ago_review.word %>」</p><% end %>
+      <% if @year_ago_review.summary.present? %><%= simple_format(@year_ago_review.summary) %><% end %>
+      <% if @year_ago_review.next_goal.present? %><p><strong>次の期間へ：</strong><%= @year_ago_review.next_goal %></p><% end %>
+      <p class="wadachi-year-ago__note">一年前は、こうだったのか！</p>
+    </section>
+  <% end %>
+
+  <%= form_with model: @review, url: review_path(@period.kind, @period), method: :patch, class: "form" do |f| %>
+    <% if @review.errors.any? %>
+      <ul class="form__errors">
+        <% @review.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <section class="wadachi-section">
+      <h2>あなたの言葉で振り返る</h2>
+      <div class="form__field">
+        <%= f.label :word, "この#{@period.kind_label}を一言で（50文字まで）" %>
+        <%= f.text_field :word, maxlength: 50, placeholder: "例：毎朝の過去問が習慣になった" %>
+      </div>
+      <div class="form__field">
+        <%= f.label :summary, "振り返り（2000文字まで）" %>
+        <%= f.text_area :summary, rows: 8, maxlength: 2000, placeholder: "例：数字を見て気づいたこと、うれしかったこと、くやしかったこと" %>
+      </div>
+      <div class="form__field">
+        <%= f.label :next_goal, "次の#{@period.kind_label}へ（1000文字まで）" %>
+        <%= f.text_area :next_goal, rows: 4, maxlength: 1000, placeholder: "例：△を減らすため、朝の予定は2つまでにする" %>
+      </div>
+    </section>
+
+    <%= f.submit "保存する", class: "button button--primary" %>
+  <% end %>
+
+  <p><%= link_to "振り返りの入口へ", reviews_path %>　<%= link_to "わたしの轍の一覧へ", diaries_path %></p>
+</main>

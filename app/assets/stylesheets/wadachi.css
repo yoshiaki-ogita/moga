@@ -545,3 +545,142 @@
   color: #455a64;
   margin: 8px 0 0;
 }
+
+/* 振り返り（成長する記録 段2） */
+.growth-phrase {
+  margin: 8px 0 16px;
+  padding: 12px 16px;
+  border-left: 6px solid #1f5fa8;
+  background: #f5faff;
+  font-weight: bold;
+  line-height: 1.8;
+}
+
+.growth-phrase p {
+  margin: 0;
+}
+
+.review-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin: 8px 0 16px;
+  padding: 10px 14px;
+  border: 1px solid #90caf9;
+  border-radius: 10px;
+  background: #f5faff;
+}
+
+.review-entry__label {
+  font-weight: bold;
+}
+
+.review-menu {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.review-menu__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3f2fd;
+  color: inherit;
+  text-decoration: none;
+}
+
+.review-menu__row:hover {
+  background: #f5faff;
+}
+
+.review-menu__kind {
+  min-width: 3.5em;
+  font-weight: bold;
+  color: #1f5fa8;
+}
+
+.review-menu__label {
+  min-width: 12em;
+}
+
+.review-menu__word {
+  color: #455a64;
+}
+
+.review-heading {
+  font-size: 1.1rem;
+  margin: 20px 0 4px;
+}
+
+.review-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.review-kinds a,
+.review-kinds__current {
+  padding: 4px 12px;
+  border: 1px solid #90caf9;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.review-kinds__current {
+  background: #1f5fa8;
+  border-color: #1f5fa8;
+  color: #fff;
+  font-weight: bold;
+}
+
+.review-table__wrap {
+  overflow-x: auto;
+}
+
+.review-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.review-table th,
+.review-table td {
+  border: 1px solid #bbdefb;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.review-table thead th {
+  background: #e3f2fd;
+}
+
+.review-table thead th.review-table__this {
+  background: #1f5fa8;
+  color: #fff;
+}
+
+.review-words {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.review-words__date {
+  display: inline-block;
+  min-width: 8em;
+  color: #455a64;
+}
+
+.review-table__item {
+  display: inline-block;
+  margin-right: 0.6em;
+  white-space: nowrap;
+}
+
+.review-table tbody th {
+  min-width: 6.5em;
+}

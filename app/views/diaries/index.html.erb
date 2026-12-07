@@ -14,6 +14,14 @@
     <%= link_to "＋ 明日の轍を書く", diary_path(Date.tomorrow), class: "button button--secondary" %>
   </p>
 
+  <%# 振り返り（成長する記録 段2）：週・月・四半期・半年・1年 %>
+  <nav class="review-entry" aria-label="振り返り">
+    <span class="review-entry__label">📈 振り返り：</span>
+    <% ReviewPeriod::KINDS.each do |kind, label| %>
+      <%= link_to label, review_path(kind, ReviewPeriod.new(kind, Date.current)) %>
+    <% end %>
+  </nav>
+
   <% if @diaries.empty? %>
     <p>轍はまだありません。朝なら「今日の轍を書く」、夜なら「明日の轍を書く」から始めましょう。</p>
   <% else %>
