@@ -1,0 +1,14 @@
+<% content_for(:title, "総括の置き場｜MOGA") %>
+
+<main class="mandala-page">
+  <%= breadcrumb(["Home", home_path], "総括の置き場") %>
+
+  <h1 class="mandala-page__title">📜 総括の置き場</h1>
+  <%= render "shared/growth_phrase" %>
+  <p class="wadachi__lead">半年・1年・3年・5年・10年ごとの総括を、ここに残します。大窓F（私の現在・過去・未来）の画面にも並びます。</p>
+  <p><%= link_to "＋ 新しい総括を残す", new_summary_path, class: "button button--primary" %></p>
+
+  <%= render "summaries/list", summaries: @summaries %>
+
+  <p><%= link_to "振り返りへ", reviews_path %>　<%= link_to "Home へ戻る", home_path %></p>
+</main>

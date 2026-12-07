@@ -12,6 +12,8 @@ class PhasesController < ApplicationController
   # 大窓の画面：中心に大窓の名前、まわりに小窓（#15）
   def show
     @windows = @phase.windows_by_number
+    # 大窓Fには総括を並べる（成長する記録 段4）
+    @summaries = current_user.summaries.recent if @phase.code == "F"
   end
 
   # 大窓の名前を直す画面（#13）

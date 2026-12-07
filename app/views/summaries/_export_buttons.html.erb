@@ -1,0 +1,10 @@
+<%# 総括の材料：今日までの半年・1年・3年・5年・10年の記録を書き出す（段3の書き出しを使う） %>
+<div class="summary-export">
+  <p class="wadachi-section__hint">① まず、総括したい期間の記録を書き出します（今日までの分）。② その文章を Claude に渡して「この期間の私を、1000字くらいで総括してください」と頼みます。③ 届いた総括を、下の欄に貼って残します。</p>
+  <p class="summary-export__buttons">
+    <% Summary::SPANS.each do |span, (label, _months)| %>
+      <%= link_to "📄 #{label}分を書き出す", record_export_path(from: Summary.starts_on_for(span, Date.current), to: Date.current),
+                  class: "button button--secondary" %>
+    <% end %>
+  </p>
+</div>
