@@ -40,6 +40,13 @@
     <% end %>
   </section>
 
+  <%# この期間の記録を書き出す（成長する記録 段3） %>
+  <section class="wadachi-section">
+    <h2>この期間の記録を書き出す</h2>
+    <p class="wadachi-section__hint">この期間の轍・一言・小窓の記録・済んだ課題・振り返りを、1つの文章（テキストの書類）にまとめて手元に保存します。この文章を Claude に渡すと、期間の総括を書いてもらえます。</p>
+    <p><%= link_to "📄 この期間の記録を書き出す", record_export_path(from: @period.starts_on, to: @period.ends_on), class: "button button--secondary" %></p>
+  </section>
+
   <% if @year_ago_review && (@year_ago_review.word.present? || @year_ago_review.summary.present? || @year_ago_review.next_goal.present?) %>
     <section class="wadachi-year-ago">
       <h2 class="wadachi-year-ago__title">📖 1年前の同じ期間の振り返り（<%= @period.year_ago.label %>）</h2>
