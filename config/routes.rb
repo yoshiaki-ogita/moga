@@ -43,6 +43,8 @@ Rails.application.routes.draw do
     get "reviews/:kind/:date", to: "reviews#show", as: :review
     patch "reviews/:kind/:date", to: "reviews#update"
   end
+  # この期間の記録を書き出す（成長する記録 段3）：?from=YYYY-MM-DD&to=YYYY-MM-DD
+  get "record_export", to: "record_exports#show", as: :record_export
   # △ できなかった予定を、明日の轍へ写す（#123）
   post "diary_plans/:id/carry", to: "diary_plans#carry", as: :carry_diary_plan
 
