@@ -42,8 +42,8 @@ gem "rotp"
 # 二段の鍵の設定画面に出す QR コードを作る（スマホのカメラで読むだけで種が入る）[https://github.com/whomwah/rqrcode]
 gem "rqrcode"
 
-# Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+# 画像の加工（image_processing）は使っていないので入れない（2026-12-07）。
+# MOGA は画像を扱わない。使わない部品に新しい注意情報が出て、安全の点検（bundler-audit）が赤になったため外した
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
