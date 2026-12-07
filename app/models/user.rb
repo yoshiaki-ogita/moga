@@ -13,6 +13,8 @@ class User < ApplicationRecord
   has_many :diaries, dependent: :destroy
   # 振り返り（週・月・四半期・半年・1年。成長する記録 段2）
   has_many :reviews, dependent: :destroy
+  # 総括（半年・1年・3年・5年・10年。成長する記録 段4）
+  has_many :summaries, dependent: :destroy
 
   # 登録と同時に大窓 A〜H を8つ作る（11/7 決裁）
   after_create :ensure_default_phases

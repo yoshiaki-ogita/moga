@@ -1,0 +1,14 @@
+<%# 総括の一覧（新しい順）。大窓Fの画面と、総括の置き場で使う %>
+<% if summaries.any? %>
+  <ul class="summary-list">
+    <% summaries.each do |summary| %>
+      <li class="summary-list__item">
+        <p class="summary-list__title"><%= summary.title %></p>
+        <div class="summary-list__body"><%= simple_format(summary.body) %></div>
+        <p class="summary-list__edit"><%= link_to "この総括を直す", edit_summary_path(summary) %></p>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="wadachi-section__hint">総括はまだありません。半年たったら、最初の総括を残しましょう。</p>
+<% end %>

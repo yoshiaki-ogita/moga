@@ -1,0 +1,8 @@
+<% content_for(:title, "総括を直す｜MOGA") %>
+
+<main class="mandala-page">
+  <%= breadcrumb(["Home", home_path], ["総括の置き場", summaries_path], "総括を直す") %>
+  <h1 class="mandala-page__title"><%= @summary.title %>を直す</h1>
+  <%= render "summaries/form", summary: @summary %>
+  <p><%= link_to "総括の置き場へ戻る", summaries_path %></p>
+</main>

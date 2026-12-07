@@ -56,5 +56,15 @@
 
   <%= render "phases/score_summary", windows: @windows.values %>
 
+  <%# 大窓F（私の現在・過去・未来）は、振り返りの「結論の置き場」（成長する記録 段4） %>
+  <% if @phase.code == "F" %>
+    <section class="wadachi-section phase-summaries" aria-labelledby="phase-summaries-title">
+      <h2 id="phase-summaries-title">📜 総括（半年・1年・3年・5年・10年）</h2>
+      <p class="wadachi-section__hint">わたしの轍と小窓の記録を、期間ごとにまとめた結論です。</p>
+      <%= render "summaries/list", summaries: @summaries %>
+      <p><%= link_to "総括の置き場へ（新しい総括を残す）", summaries_path %>　<%= link_to "振り返りへ", reviews_path %></p>
+    </section>
+  <% end %>
+
   <p><%= link_to "Homeへ戻る", home_path %></p>
 </main>

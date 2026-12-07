@@ -684,3 +684,43 @@
 .review-table tbody th {
   min-width: 6.5em;
 }
+
+/* 総括の置き場（成長する記録 段4） */
+.summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.summary-list__item {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #90caf9;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.summary-list__title {
+  margin: 0 0 6px;
+  font-weight: bold;
+  color: #1f5fa8;
+}
+
+.summary-list__body {
+  line-height: 1.8;
+}
+
+.summary-list__edit {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+
+.summary-export__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.phase-summaries {
+  margin-top: 20px;
+}

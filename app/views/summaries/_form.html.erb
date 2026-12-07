@@ -1,0 +1,22 @@
+<%= form_with model: summary, class: "form" do |f| %>
+  <% if summary.errors.any? %>
+    <ul class="form__errors">
+      <% summary.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <div class="form__field">
+    <%= f.label :span, "期間の長さ" %>
+    <%= f.select :span, Summary::SPANS.map { |span, (label, _months)| [ label, span ] } %>
+  </div>
+  <div class="form__field">
+    <%= f.label :ends_on, "総括した日（この日までをさかのぼって総括します）" %>
+    <%= f.date_field :ends_on %>
+  </div>
+  <div class="form__field">
+    <%= f.label :body, "総括の文章（5000文字まで）" %>
+    <%= f.text_area :body, rows: 16, maxlength: 5000, placeholder: "例：この半年、私は毎朝の過去問を続け……" %>
+  </div>
+  <%= f.submit "残す", class: "button button--primary" %>
+<% end %>
