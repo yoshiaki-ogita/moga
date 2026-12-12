@@ -17,6 +17,12 @@
       <li>回答済み <%= @window.attempted_total %> ／ <%= @window.target_count %>問（到達率 <%= @window.progress_percent %>%）</li>
       <li>正解 <%= @window.achieved_total %> ／ <%= @window.attempted_total %>問（正解率 <%= @window.accuracy_percent %>%）</li>
     </ul>
+  <% elsif @window.achievement_rate? %>
+    <%# 全体の数がまだ空欄の達成率型：どこに入れれば到達率が出るかを知らせる %>
+    <p class="form__hint window-target-hint">
+      過去問の総数など「全体の数」を入れると、到達率（回答した数 ÷ 全体の数）も出ます。
+      <%= link_to "この小窓を直す で「全体の数」を入れる", edit_window_path(@window) %>
+    </p>
   <% end %>
 
   <%# 数え方で、見る物が変わる。課題型＝課題（#19〜#23）、達成率型＝記録（#24〜#27） %>
