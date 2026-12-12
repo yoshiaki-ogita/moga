@@ -38,4 +38,22 @@ RSpec.describe "小窓の全体の数（#128）", type: :request do
     get window_path(window)
     expect(response.body).not_to include("回答済み")
   end
+
+  it "全体の数が空欄の達成率型の小窓には、入れる場所を知らせる" do
+    window = phase.windows.create!(number: 1, title: "労働基準法", measure: :achievement_rate)
+    get window_path(window)
+    expect(response.body).to include("「全体の数」を入れると、到達率", edit_window_path(window))
+  end
+
+  it "全体の数が入っていれば、入れる場所の知らせは出さない" do
+    window = phase.windows.create!(number: 1, title: "労働基準法", measure: :achievement_rate, target_count: 700)
+    get window_path(window)
+    expect(response.body).not_to include("「全体の数」を入れると、到達率")
+  end
+
+  it "課題型の小窓には、入れる場所の知らせは出さない" do
+    window = phase.windows.create!(number: 1, title: "課題型", measure: :plan_count)
+    get window_path(window)
+    expect(response.body).not_to include("「全体の数」を入れると、到達率")
+  end
 end

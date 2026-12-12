@@ -16,6 +16,19 @@ RSpec.describe "科目ごとのまとめ表（#132）", type: :request do
     expect(response.body).to include("科目ごとのまとめ表", "窓1 労働基準法", "窓2 労災保険法", "合計", "1848", "80%")
   end
 
+  it "全体の数が「―」の小窓があれば、入れる場所を知らせる" do
+    phase.windows.create!(number: 1, title: "労働基準法", measure: :achievement_rate, target_count: 1148)
+    phase.windows.create!(number: 2, title: "労災保険法", measure: :achievement_rate)
+    get phase_path(phase)
+    expect(response.body).to include("全体の数が「―」の小窓は")
+  end
+
+  it "どの小窓にも全体の数があれば、その知らせは出さない" do
+    phase.windows.create!(number: 1, title: "労働基準法", measure: :achievement_rate, target_count: 1148)
+    get phase_path(phase)
+    expect(response.body).not_to include("全体の数が「―」の小窓は")
+  end
+
   it "達成率型の小窓が無ければ、まとめ表は出さない" do
     phase.windows.create!(number: 1, title: "課題型", measure: :plan_count)
     get phase_path(phase)
