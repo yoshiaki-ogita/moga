@@ -10,18 +10,21 @@
     <h1 class="wadachi-day__title"><%= @diary.date_label %>の轍</h1>
     <%= link_to "次の日 ▶", diary_path(@diary.diary_on + 1) %>
   </nav>
+  <%# 今日でない日の轍を開いた時は、大きく知らせる（2026-12-21：19日の分が18日の轍に入った件） %>
   <% unless @diary.diary_on == Date.current %>
-    <p class="wadachi-day__today"><%= link_to "今日の轍へ", diary_path(Date.current) %></p>
+    <div class="wadachi-day__notice" role="note">
+      <p>これは <strong><%= wadachi_day_label(@diary.diary_on) %>（<%= wadachi_relative_day(@diary.diary_on) %>）</strong>の轍です。今日は <strong><%= wadachi_day_label(Date.current) %></strong> です。</p>
+      <p class="wadachi-day__today"><%= link_to "今日の轍へ", diary_path(Date.current) %></p>
+    </div>
   <% end %>
 
-  <%= form_with model: @diary, url: diary_path(@diary.diary_on), method: :patch, class: "form" do |f| %>
-    <% if @diary.errors.any? %>
-      <ul class="form__errors">
-        <% @diary.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    <% end %>
+  <%# 保存していない文字があるまま画面を離れようとしたら止める（unsaved_changes_controller.js） %>
+  <%= form_with model: @diary, url: diary_path(@diary.diary_on), method: :patch, class: "form",
+        data: { controller: "unsaved-changes",
+                unsaved_changes_dirty_value: @diary.errors.any?,
+                unsaved_changes_message_value: "まだ保存していない文字があります。このまま移ると、書いた文字は消えます。移ってもよいですか？",
+                action: "input->unsaved-changes#markDirty change->unsaved-changes#markDirty submit->unsaved-changes#submit" } do |f| %>
+    <%= render "errors", diary: @diary %>
 
     <%# 初めての人へ：いつ・どこを書くかの道しるべ %>
     <div class="wadachi-guide">
@@ -31,6 +34,7 @@
         <li>🛏 <strong>その日の終わり（寝る前）</strong>：④評価 ⑤やり直せるなら ⑥自信を育てた出来事</li>
       </ol>
       <p class="wadachi-guide__note">どの欄も薄い字の「例」を参考に。書いた所だけ保存されます。</p>
+      <p class="wadachi-guide__note wadachi-guide__note--save">書いたら、いちばん下の「保存する」を必ず押してください。押す前に再読み込みや別の画面へ移ると、書いた文字は消えます。一言の欄は50文字まで、③は1000文字までです。</p>
     </div>
 
     <section class="wadachi-section">
@@ -53,7 +57,7 @@
                 <%= pf.select :window_id, grouped_options_for_select(@window_choices, pf.object.window_id),
                       { include_blank: "（えらぶ）" }, aria: { label: "小窓" } %>
               </td>
-              <td><%= pf.text_field :memo, placeholder: "例：Railsの復習", aria: { label: "ひと言" } %></td>
+              <td><%= pf.text_field :memo, placeholder: "例：Railsの復習", maxlength: 50, aria: { label: "ひと言" } %></td>
               <td><%= pf.check_box :_destroy, aria: { label: "この行を消す" } if pf.object.persisted? %></td>
             </tr>
             <% if pf.object.persisted? %>
@@ -79,14 +83,14 @@
       <p class="wadachi-when wadachi-when--night">🌙 前の日の夜に書く</p>
       <h2><%= f.label :word, "② 今日の一言" %></h2>
       <p class="wadachi-section__hint">明日の自分への合言葉を一言で。</p>
-      <%= f.text_field :word, placeholder: "例：一歩ずつ、今日も前へ。" %>
+      <%= f.text_field :word, placeholder: "例：一歩ずつ、今日も前へ。", maxlength: 50 %>
     </section>
 
     <section class="wadachi-section form__field">
       <p class="wadachi-when wadachi-when--night">🌙 前の日の夜に書く</p>
       <h2><%= f.label :must_do, "③ 今日必ずやること" %></h2>
       <p class="wadachi-section__hint">これだけは必ず、という1つか2つを。</p>
-      <%= f.text_area :must_do, rows: 3, placeholder: "例：ウォーキング 8km／Railsの復習を1章" %>
+      <%= f.text_area :must_do, rows: 3, placeholder: "例：ウォーキング 8km／Railsの復習を1章", maxlength: 1000 %>
     </section>
 
     <section class="wadachi-section">
@@ -103,7 +107,7 @@
               <%= f.label :"#{item}_grade", grade, value: grade, class: "wadachi-grades__mark wadachi-grades__mark--#{grade}", title: meaning %>
             <% end %>
           </fieldset>
-          <%= f.text_field :"#{item}_comment", placeholder: "コメント（例：少しずつ前へ）", aria: { label: "#{label}のコメント" } %>
+          <%= f.text_field :"#{item}_comment", placeholder: "コメント（例：少しずつ前へ）", maxlength: 50, aria: { label: "#{label}のコメント" } %>
         </div>
       <% end %>
       <p class="wadachi-section__hint"><%= Diary::GRADES.map { |grade, meaning| "#{grade}：#{meaning}" }.join("　") %></p>
@@ -117,7 +121,7 @@
         <% Diary::REDO_FIELDS.each_with_index do |field, i| %>
           <li class="wadachi-lines__row<%= ' wadachi-lines__row--goal' if i < Diary::REDO_GOAL %>">
             <span class="wadachi-lines__num"><%= i + 1 %></span>
-            <%= f.text_field field, placeholder: Diary::REDO_EXAMPLES[i].to_s,
+            <%= f.text_field field, placeholder: Diary::REDO_EXAMPLES[i].to_s, maxlength: 50,
                   aria: { label: "やり直せるなら（#{i + 1}）" } %>
           </li>
         <% end %>
@@ -131,7 +135,7 @@
       <% Diary::CONFIDENCE_ITEMS.each_with_index do |(field, label), i| %>
         <div class="form__field wadachi-confidence">
           <%= f.label field, "#{i + 1}　#{label}", class: "wadachi-confidence__label" %>
-          <%= f.text_field field, placeholder: Diary::CONFIDENCE_EXAMPLES[field] %>
+          <%= f.text_field field, placeholder: Diary::CONFIDENCE_EXAMPLES[field], maxlength: 50 %>
         </div>
       <% end %>
     </section>
@@ -146,7 +150,16 @@
       <% end %>
     </section>
 
+    <%# 保存の直前にも、うまくいかなかった理由と、どの日に保存するかを見せる %>
+    <%= render "errors", diary: @diary %>
+    <p class="wadachi-save__target">▼ <strong><%= wadachi_day_label(@diary.diary_on) %>の轍</strong>に保存します</p>
     <%= f.submit "保存する", class: "button button--primary" %>
+
+    <%# 何か書いたら、画面の下に「まだ保存していません」の帯を出したままにする %>
+    <div class="wadachi-unsaved" data-unsaved-changes-target="notice" hidden>
+      <span class="wadachi-unsaved__text">✎ まだ保存していません（<%= wadachi_day_label(@diary.diary_on) %>の轍）</span>
+      <%= f.submit "今すぐ保存する", class: "button button--primary wadachi-unsaved__button" %>
+    </div>
   <% end %>
 
   <%# △ できなかった予定を、1回押すだけで明日の轍へ（#123） %>

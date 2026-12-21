@@ -1,0 +1,11 @@
+<%# 保存できなかった理由（画面の上と、「保存する」のすぐ上の2か所に出す） %>
+<% if diary.errors.any? %>
+  <div class="form__errors wadachi-errors" role="alert">
+    <p class="wadachi-errors__title">まだ保存されていません。次の所を直して、もう一度「保存する」を押してください。</p>
+    <ul>
+      <% diary.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
