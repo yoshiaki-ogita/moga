@@ -724,3 +724,66 @@
 .phase-summaries {
   margin-top: 20px;
 }
+
+/* 今日でない日の轍を開いた時の知らせ（2026-12-21） */
+.wadachi-day__notice {
+  border: 2px solid #f9a825;
+  background: #fff8e1;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.wadachi-day__notice p {
+  margin: 4px 0;
+}
+
+.wadachi-guide__note--save {
+  color: #b71c1c;
+  font-weight: bold;
+}
+
+/* 保存できなかった理由 */
+.wadachi-errors {
+  margin: 12px 0;
+}
+
+.wadachi-errors__title {
+  margin: 0 0 4px;
+  font-weight: bold;
+}
+
+/* 「保存する」の前に、どの日に保存するかを見せる */
+.wadachi-save__target {
+  font-size: 1.1rem;
+  margin: 16px 0 8px;
+}
+
+/* 書いたのにまだ保存していない時、画面の下にずっと出る帯 */
+.wadachi-unsaved {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #fff8e1;
+  border: 2px solid #f9a825;
+  border-radius: 10px;
+  box-shadow: 0 -2px 8px rgb(0 0 0 / 15%);
+  z-index: 10;
+}
+
+.wadachi-unsaved[hidden] {
+  display: none;
+}
+
+.wadachi-unsaved__text {
+  font-weight: bold;
+  color: #e65100;
+}
