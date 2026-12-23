@@ -66,6 +66,18 @@ RSpec.describe "わたしの轍（PR1：前の日に書く①〜③）", type: :
       expect(diary.diary_plans.reload).to be_empty
     end
 
+    it "保存した行ごとに、大きな「消す」の□が並ぶ" do
+      user.diaries.create!(diary_on: Date.new(2026, 11, 17), diary_plans_attributes: [
+        { starts_at: "05:00", ends_at: "06:30", window_id: window.id },
+        { starts_at: "07:00", ends_at: "08:00", window_id: window.id }
+      ])
+      get diary_path("2026-11-17")
+      html = Nokogiri::HTML(response.body)
+      boxes = html.css("input.wadachi-plans__delete-box[type=checkbox]")
+      expect(boxes.size).to eq(2)
+      expect(boxes.map { |b| b["aria-label"] }).to all(eq("この行を消す"))
+    end
+
     it "終わりが始まりより前だと保存せず、エラーを出す" do
       patch diary_path("2026-11-17"), params: { diary: { diary_plans_attributes: { "0" => { starts_at: "10:00", ends_at: "09:00", window_id: window.id } } } }
       expect(response).to have_http_status(:unprocessable_content)

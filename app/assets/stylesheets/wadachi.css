@@ -133,6 +133,26 @@
   text-align: center;
 }
 
+/* 「消す」：大きな□（12/9 の押し損ね対策）。字は列の見出しだけ */
+.wadachi-plans__delete-cell {
+  text-align: center;
+}
+
+.wadachi-plans input.wadachi-plans__delete-box {
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #1565c0;
+}
+
+/* 印を付けた行は、手帳の二重線のように薄く・線を引いて見せる（保存すると消える） */
+.wadachi-plans tr:has(.wadachi-plans__delete-box:checked) select,
+.wadachi-plans tr:has(.wadachi-plans__delete-box:checked) input[type="text"] {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
 .wadachi-plans input[type="time"] {
   padding: 8px 4px;
 }
