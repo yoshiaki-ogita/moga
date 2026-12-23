@@ -10,7 +10,7 @@
 
 ![MOGA 曼荼羅アート64 のイメージ図（真ん中のあなたを8つの大窓が囲み、それぞれの大窓を8つの小窓が囲む）](MOGA_曼荼羅64_イメージ図.png)
 
-- **本番**：https://moga-2qx4.onrender.com （TOP の「お試しで見る」で登録なしに見本を閲覧可・書き込み不可。/guide も未ログインで閲覧可）。登録の手間なく広くご意見をいただくための入口です
+- **本番**：https://moga.ogiden-jp.com （旧住所 https://moga-2qx4.onrender.com も同じ MOGA が開きます。TOP の「お試しで見る」で登録なしに見本を閲覧可・書き込み不可。/guide も未ログインで閲覧可）。登録の手間なく広くご意見をいただくための入口です
 - **Stack**：Ruby 3.4 / Rails 8.1 / PostgreSQL（Neon） / Hotwire / Render
 - **CI**：GitHub Actions で RSpec 390+ examples・RuboCop・Brakeman・bundler-audit・importmap audit を PR ごとに実行。Dependabot、Bullet（N+1 検知）、Sentry（本番エラー監視）
 - **設計**：進捗率・24時間円グラフの幾何計算を app/services に分離（Fat Model / Helper を避ける）。1 Issue = 1 PR、main 直 push 禁止
@@ -25,13 +25,13 @@
 | 改善 | ⑬ フィードバック → Issue → PR ⑭ 改善の根拠を記録 ⑮ やらない判断を理由付きで close | ✅ 3/3 | Issue #107〜#124、#124（not planned） |
 | 改善 | ⑫ ユーザーからフィードバックを集める | ✅ 2026-11-21 SPF 掲載 | 「お試しで見る」で登録なしに閲覧可。ご意見を収集中（下記） |
 | UX | ⑰ OGP | ✅ | `public/ogp.png`、`ApplicationHelper#ogp_meta_tags` |
-| UX | ⑯ 独自ドメイン | ⬜ 2026-12 予定 | 取得 → Render の Custom Domain → `APP_HOSTS` に追加 → OGP の URL を更新 |
+| UX | ⑯ 独自ドメイン | ✅ 2026-12 本番 | `moga.ogiden-jp.com`（XServer ドメイン）→ DNS の CNAME で Render へ → Render の Custom Domain（TLS 自動）→ `APP_HOSTS` に新旧2つ。OGP は `request.base_url` から作るので変更なし |
 | 安全（作者が追加） | ⑱ 二段階認証（使う人が選べる。作者の GitHub・Render・Neon も二段階認証） | ✅ 2026-11-24 本番 | `app/models/concerns/two_factor.rb`、`/two_factor`、`/two_factor_notice`、PR #168〜#176 |
 
 > **二段階認証を入れた理由**
 > MOGA には、人生の記録や家族への申し送りなど、他人に見られたくない記録が育っていきます。近年、サイバー攻撃で個人の情報が盗まれる事件が相次いでいます。そこで作者は、まず自分の GitHub・Render・Neon で二段階認証を使い、「初めは面倒だが、慣れれば大丈夫」なことを自分で試してみて確かめました。そのうえで MOGA にも、パスワードとスマホのアプリの6桁で確かめる二段階認証を入れました。使うかどうかは、使う人が選べます。気軽に使いたい人は、これまでどおりパスワードだけで使えます。
 >
-> **MOGA を二段階認証で管理する場合の注意点（要旨）**（全文はアプリの「[二段階認証の注意点](https://moga-2qx4.onrender.com/two_factor_notice)」。ログイン不要）
+> **MOGA を二段階認証で管理する場合の注意点（要旨）**（全文はアプリの「[二段階認証の注意点](https://moga.ogiden-jp.com/two_factor_notice)」。ログイン不要）
 > - 使うかどうかは任意。Home の「二段階認証」から、画面の案内どおりに始める
 > - 予備の鍵16個は、画面に一度だけ出る。必ず紙に控える
 > - スマホと予備の鍵の両方を失くすと、記録は開けない。アプリ製作者にも元に戻せない
@@ -90,7 +90,7 @@
 > 8. **README とコミット履歴**：読みやすさ、Issue・PR の書き方
 
 
-> **使ってみる方へ：** このREADMEは設計図・企画書です。使い方は、アプリの中の「[使い方の画面](https://moga-2qx4.onrender.com/guide)」にまとめました。
+> **使ってみる方へ：** このREADMEは設計図・企画書です。使い方は、アプリの中の「[使い方の画面](https://moga.ogiden-jp.com/guide)」にまとめました。
 
 ## 1. サービス概要（10のポイント）
 
@@ -347,8 +347,8 @@ MVP の考え方：初心者の私が RUNTEQ で学んだ **基本中の基本**
 - フレームワーク：Ruby on Rails（Ruby 3.4、Rails 8.1。どちらもサポート期間内の版です。基礎ステップで学んだ Rails 7.0 との違いは、MVP の最初の Issue で確かめました）
 - DB：PostgreSQL（本番は Neon）。最初は MySQL（基礎②で使ったものと同じ種類）の予定でしたが、RUNTEQ 運営が推奨する構成（Render × Neon。30日などの期限がない）に合わせて PostgreSQL に切り替えました
 - デプロイ先：Render（アプリ）× Neon（DB）です。main にマージするたびに Render が自動で作り直します（デプロイは小まめに）。Render の箱はしばらく使われないと眠るので、Google Apps Script で10分おきに本番を開いてスリープ対策をしています
-- 本番の URL：https://moga-2qx4.onrender.com
-- 使い方の画面：https://moga-2qx4.onrender.com/guide （使う人向けの取扱説明書です。登録しなくても読めます。Home と TOP の「使い方を見る」からも開けます）
+- 本番の URL：https://moga.ogiden-jp.com （旧住所 https://moga-2qx4.onrender.com も使えます）
+- 使い方の画面：https://moga.ogiden-jp.com/guide （使う人向けの取扱説明書です。登録しなくても読めます。Home と TOP の「使い方を見る」からも開けます）
 - 使用ライブラリ：bcrypt（ログイン）、rspec-rails・factory_bot_rails・capybara（テスト）、SimpleCov（テストのカバレッジ測定）、Bullet（N+1 の検出。開発とテストの時だけ）。本リリースで ransack（検索）。画像は、Rails 標準の Active Storage と、基礎①で使った carrierwave を本リリースで比べて決めます
 - 品質（MVP 時点の数字）：rspec 134件すべて成功、行のカバレッジ 100%・分岐のカバレッジ 93.18%（SimpleCov で測定）。GitHub Actions で、PR ごとにテスト・rubocop・安全点検（brakeman・bundler-audit・importmap audit）を自動で回します
 
