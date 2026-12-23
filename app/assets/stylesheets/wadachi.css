@@ -807,3 +807,76 @@
   font-weight: bold;
   color: #e65100;
 }
+
+/* スマホ（横幅600px以下）：①の時刻・ひと言が切れないように、ひと言を2段目へ。④の a〜e を1列に（12/23） */
+@media (max-width: 600px) {
+  .wadachi-plans,
+  .wadachi-plans thead,
+  .wadachi-plans tbody {
+    display: block;
+  }
+
+  .wadachi-plans thead tr,
+  .wadachi-plans tbody tr:not(.wadachi-plans__actual) {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr 2.5em;
+    grid-template-areas:
+      "start end window delete"
+      "memo  memo memo  memo";
+    column-gap: 4px;
+    align-items: center;
+  }
+
+  .wadachi-plans th,
+  .wadachi-plans td {
+    width: auto;
+    padding: 2px 0;
+  }
+
+  .wadachi-plans tr > :nth-child(1) { grid-area: start; }
+  .wadachi-plans tr > :nth-child(2) { grid-area: end; }
+  .wadachi-plans tr > :nth-child(3) { grid-area: window; }
+  .wadachi-plans tr > :nth-child(4) { grid-area: memo; }
+  .wadachi-plans tr > :nth-child(5) { grid-area: delete; }
+
+  /* 見出しの「ひと言」は、欄の薄い字の例で分かるので隠す */
+  .wadachi-plans thead th:nth-child(4) {
+    display: none;
+  }
+
+  .wadachi-plans select {
+    padding: 8px 2px;
+  }
+
+  .wadachi-plans__actual {
+    display: block;
+  }
+
+  .wadachi-plans__actual td {
+    display: block;
+    padding: 2px 0 10px;
+  }
+
+  /* 「実際は？」は1段目、◎○△ は2段目に横一列 */
+  .wadachi-outcome legend {
+    float: none;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .wadachi-outcome {
+    gap: 4px;
+  }
+
+  .wadachi-outcome__mark {
+    padding: 6px 5px;
+    font-size: 0.9rem;
+  }
+
+  .wadachi-review__item {
+    float: none;
+    width: auto;
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+}
