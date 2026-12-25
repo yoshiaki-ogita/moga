@@ -9,6 +9,7 @@ RSpec.describe "MOGA の主な流れ", type: :system do
     fill_in "user_email", with: "taro@example.com"
     fill_in "user_password", with: "password123"
     fill_in "user_password_confirmation", with: "password123"
+    check "user_terms_agreement"
     click_button "登録する"
     expect(page).to have_content("現在地：Home")
     expect(page).to have_content("全体の進捗率")

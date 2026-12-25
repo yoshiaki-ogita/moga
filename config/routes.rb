@@ -15,6 +15,9 @@ Rails.application.routes.draw do
   # 使い方の画面（#115）。ログインしていなくても読める
   get "guide", to: "static_pages#guide", as: :guide
   get "two_factor_notice", to: "static_pages#two_factor_notice", as: :two_factor_notice
+  # 利用規約とプライバシーポリシー（暫定版、2026-12-27 制定）
+  get "terms", to: "static_pages#terms", as: :terms
+  get "privacy", to: "static_pages#privacy", as: :privacy
 
   # ユーザー登録（S2）
   resources :users, only: %i[new create]

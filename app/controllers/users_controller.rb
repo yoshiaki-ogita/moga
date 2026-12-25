@@ -15,6 +15,10 @@ class UsersController < ApplicationController
 
   def create
     @user = User.new(user_params)
+    @user.require_terms_agreement = true
+    # 限定公開（2026-12-25 作者の決定）：名簿にないメールアドレスは登録しない
+    return closed_signup unless SignupAllowlist.allowed?(@user.email)
+
     if @user.save
       log_in(@user)
       redirect_to home_path, notice: "ユーザー登録が完了しました"
@@ -27,7 +31,14 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation)
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :terms_agreement)
+  end
+
+  # 名簿にない時：だれが登録済みかは知らせず、限定公開であることと「お試しで見る」を伝える
+  def closed_signup
+    @user.password = @user.password_confirmation = nil
+    flash.now[:alert] = "このメールアドレスは、まだ登録の名簿にありません。作者（おぎでん）にお知らせください"
+    render :new, status: :forbidden
   end
 
   # 回数を超えた時：しばらく待ってもらう（入力した内容が正しくても、この間は登録しない）

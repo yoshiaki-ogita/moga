@@ -47,7 +47,7 @@ RSpec.describe "お試しで見る（登録なし・見るだけ）", type: :req
   end
 
   it "見本用のアドレスは、ふつうの登録では使えない" do
-    post users_path, params: { user: { name: "だれか", email: "demo@moga.example", password: "password123", password_confirmation: "password123" } }
+    post users_path, params: { user: { name: "だれか", email: "demo@moga.example", password: "password123", password_confirmation: "password123", terms_agreement: "1" } }
     expect(User.where(email: "demo@moga.example")).to be_empty
   end
 
