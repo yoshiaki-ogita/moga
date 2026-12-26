@@ -6,7 +6,7 @@ gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "propshaft"
 # Use postgresql as the database for Active Record
 # （RUNTEQ 運営のお勧め：Render × Neon はどちらも PostgreSQL のため、11/9 に MySQL から切り替え）
-gem "pg", "~> 1.1"
+gem "pg", "~> 1.7"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
