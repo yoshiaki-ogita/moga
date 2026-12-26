@@ -38,5 +38,10 @@
       <p class="flash flash--<%= type %>"><%= message %></p>
     <% end %>
     <%= yield %>
+    <%# どの画面の下にも、利用規約とプライバシーポリシーへの道（2026-12-26） %>
+    <footer class="site-footer">
+      <%= link_to "利用規約", terms_path %>
+      <%= link_to "プライバシーポリシー", privacy_path %>
+    </footer>
   </body>
 </html>

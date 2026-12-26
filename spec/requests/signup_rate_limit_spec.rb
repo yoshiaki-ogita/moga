@@ -7,7 +7,8 @@ RSpec.describe "新規登録の回数制限", type: :request do
 
   def signup(index)
     post users_path, params: { user: { name: "moga太郎#{index}", email: "taro#{index}@example.com",
-                                       password: "password123", password_confirmation: "password123" } }
+                                       password: "password123", password_confirmation: "password123",
+                                       terms_agreement: "1" } }
   end
 
   it "5回までは今までどおり登録できる" do

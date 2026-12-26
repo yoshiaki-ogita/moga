@@ -102,3 +102,67 @@ fieldset.form__field input[type="radio"] {
 .two-factor__codes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; font-family: monospace; font-size: 1.3rem; max-width: 26em; }
 .two-factor__notes { padding-left: 1.5em; line-height: 1.8; }
 .two-factor__off { margin: 24px 0 16px; }
+
+/* 登録の画面：限定公開のお知らせと「同意する」の印（2026-12-26） */
+.form-page__note {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #e3f2fd;
+  font-size: 0.95rem;
+}
+
+.form__agree {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.form__field input.form__agree-box {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: #1565c0;
+}
+
+/* 利用規約・プライバシーポリシーの画面 */
+.policy {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  color: #0d3c61;
+  line-height: 1.8;
+}
+
+.policy__title {
+  font-size: 1.5rem;
+}
+
+.policy h2 {
+  margin: 28px 0 6px;
+  font-size: 1.1rem;
+}
+
+.policy__date {
+  color: #5b7fa3;
+}
+
+.policy__back {
+  margin-top: 32px;
+}
+
+/* どの画面の下にも出る、利用規約とプライバシーポリシーへの道 */
+.site-footer {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px 16px 32px;
+  font-size: 0.85rem;
+}
+
+.site-footer a {
+  color: #5b7fa3;
+}

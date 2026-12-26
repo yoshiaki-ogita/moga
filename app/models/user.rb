@@ -35,6 +35,11 @@ class User < ApplicationRecord
   # お試しの見本の利用者を作る時だけ true にする（DemoAccount から）
   attr_accessor :demo_account
 
+  # 登録の画面の「利用規約とプライバシーポリシーに同意する」の印（2026-12-26）
+  #   印を確かめるのは、登録の画面から来た時だけ（UsersController が require_terms_agreement を true にする）
+  attr_accessor :terms_agreement, :require_terms_agreement
+  validate :terms_must_be_agreed, on: :create, if: :require_terms_agreement
+
   # Home の曼荼羅に並べる大窓（#35 Controller から移した）
   # 足りない大窓を用意し、大窓 → 小窓 → 課題・記録をまとめて読み込んで（#34 N+1対策）、記号 A〜H で引ける形で返す
   def mandala_phases
@@ -76,5 +81,12 @@ class User < ApplicationRecord
 
   def reserved_email_not_used
     errors.add(:email, "は使えません") if email.to_s.downcase.end_with?("@moga.example")
+  end
+
+  # 印が付いていなければ登録しない（記録に健康のことが含まれ得るので、同意をはっきりいただく）
+  def terms_must_be_agreed
+    return if ActiveModel::Type::Boolean.new.cast(terms_agreement)
+
+    errors.add(:base, "利用規約とプライバシーポリシーに同意してください")
   end
 end

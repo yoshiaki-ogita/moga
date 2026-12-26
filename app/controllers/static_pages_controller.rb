@@ -7,4 +7,10 @@ class StaticPagesController < ApplicationController
 
   # 二段階認証の注意点だけの画面（2026-11-24 作者の決定）。始める前に、誰でも読めるようにする
   def two_factor_notice; end
+
+  # 利用規約（暫定版）とプライバシーポリシー（暫定版）。2026-12-25 作者の決定、12-27 制定
+  #   法律の根拠を詳しく織り込んだ正式版は、本リリースの後に作る
+  def terms; end
+
+  def privacy; end
 end

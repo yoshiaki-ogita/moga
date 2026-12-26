@@ -2,6 +2,8 @@
 
 <main class="form-page">
   <h1 class="form-page__title">ユーザー登録</h1>
+  <%# 限定公開（2026-12-25 作者の決定） %>
+  <p class="form-page__note">今の MOGA は限定公開です。登録できるのは、作者が認めた方だけです。ほかの方は、TOP の「お試しで見る」から見本をご覧ください。</p>
 
   <%= form_with model: @user, class: "form" do |f| %>
     <% if @user.errors.any? %>
@@ -31,6 +33,14 @@
     <div class="form__field">
       <%= f.label :password_confirmation %>
       <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+    </div>
+
+    <%# 記録に健康のことが含まれ得るので、登録の前に同意をはっきりいただく（2026-12-26） %>
+    <div class="form__field form__agree">
+      <%= f.check_box :terms_agreement, { class: "form__agree-box" }, "1", "0" %>
+      <%= f.label :terms_agreement do %>
+        <%= link_to "利用規約", terms_path, target: "_blank", rel: "noopener" %>と<%= link_to "プライバシーポリシー", privacy_path, target: "_blank", rel: "noopener" %>を読み、同意する
+      <% end %>
     </div>
 
     <%= f.submit "登録する", class: "button button--primary" %>
