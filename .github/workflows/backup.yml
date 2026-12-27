@@ -48,7 +48,7 @@ jobs:
           rm out/moga.dump
 
       - name: GitHub に30日分置く
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: moga-backup-${{ env.STAMP }}
           path: out/moga_${{ env.STAMP }}.dump.gpg
