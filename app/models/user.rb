@@ -3,6 +3,8 @@ class User < ApplicationRecord
   has_secure_password
   # 二段階認証（守り2）。中身は app/models/concerns/two_factor.rb
   include TwoFactor
+  # 家族が見るだけの入口（2026-12-28）。中身は app/models/concerns/family_view.rb
+  include FamilyView
 
   # 大窓 A〜H。利用者を消すと大窓も一緒に消える
   has_many :phases, dependent: :destroy

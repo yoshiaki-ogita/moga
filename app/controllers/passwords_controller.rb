@@ -28,9 +28,9 @@ class PasswordsController < ApplicationController
 
   # お試しの見本の利用者は、パスワードを変えられない
   def reject_demo
-    return unless demo?
+    return unless read_only?
 
-    redirect_to home_path, alert: "お試し中は見るだけです"
+    redirect_to home_path, alert: family? ? "家族の入口は見るだけです" : "お試し中は見るだけです"
   end
 
   # 変えられた時は nil、変えられなかった時はその理由を返す

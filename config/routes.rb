@@ -35,6 +35,13 @@ Rails.application.routes.draw do
   # 「お試しで見る」：登録なしで見本の曼荼羅を見る（見るだけ）
   post "demo", to: "demo_sessions#create", as: :demo_session
 
+  # 家族が見るだけの入口（2026-12-28）
+  #   持ち主の設定：MOGA の家族用パスワードを決める・入口を閉じる
+  resource :family_view, only: %i[show update destroy]
+  #   家族の入口：家族用の住所を開き、家族用パスワードを入れて入る
+  get "family/:token", to: "family_sessions#new", as: :family_entrance
+  post "family/:token", to: "family_sessions#create"
+
   # ログイン後のHome（曼荼羅）
   get "home", to: "home#index", as: :home
 

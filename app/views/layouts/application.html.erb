@@ -34,6 +34,13 @@
         <%= button_to "ログアウトして自分で始める", logout_path, method: :delete, class: "demo-banner__button" %>
       </div>
     <% end %>
+    <%# 家族が見るだけの入口で入っている時の帯（2026-12-28） %>
+    <% if family? %>
+      <div class="demo-banner family-banner">
+        <span><%= current_user.name %> の MOGA を、家族として見ています（見るだけ）。</span>
+        <%= button_to "ログアウト", logout_path, method: :delete, class: "demo-banner__button" %>
+      </div>
+    <% end %>
     <% flash.each do |type, message| %>
       <p class="flash flash--<%= type %>"><%= message %></p>
     <% end %>
