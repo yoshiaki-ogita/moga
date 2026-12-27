@@ -45,9 +45,9 @@ class TwoFactorsController < ApplicationController
   private
 
   def reject_demo
-    return unless demo?
+    return unless read_only?
 
-    redirect_to home_path, alert: "お試し中は見るだけです"
+    redirect_to home_path, alert: family? ? "家族の入口は見るだけです" : "お試し中は見るだけです"
   end
 
   def redirect_if_enabled

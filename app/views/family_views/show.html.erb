@@ -1,0 +1,45 @@
+<% content_for(:title, "家族が見るだけの入口｜MOGA") %>
+
+<main class="form-page">
+  <h1 class="form-page__title">家族が見るだけの入口</h1>
+
+  <p>家族に、あなたの MOGA（曼荼羅・小窓・わたしの轍）を、見るだけで開いてもらう入口です。家族は書き込みも、消すこともできません。</p>
+
+  <% if current_user.family_view_open? %>
+    <section class="family-view__box" aria-label="家族用の住所">
+      <h2 class="family-view__heading">今は、入口が開いています</h2>
+      <p>家族用の住所：</p>
+      <p class="family-view__url"><%= family_entrance_link %></p>
+      <ul class="family-view__notes">
+        <li>住所と MOGA の家族用パスワードは、<strong>別々の LINE</strong> で送ってください。</li>
+        <li>家族の外には出さないよう、家族にもお伝えください。</li>
+        <li>家族用パスワードを変えても、住所は変わりません。入っていた家族は、新しいパスワードで入り直します。</li>
+      </ul>
+    </section>
+  <% else %>
+    <p class="family-view__closed">今は、入口が閉じています。下で MOGA の家族用パスワードを決めると、家族用の住所ができます。</p>
+  <% end %>
+
+  <h2 class="family-view__heading"><%= current_user.family_view_open? ? "MOGA の家族用パスワードを変える" : "MOGA の家族用パスワードを決める" %></h2>
+  <%= form_with url: family_view_path, method: :patch, class: "form" do |f| %>
+    <div class="form__field">
+      <%= f.label :family_password, "MOGA の家族用パスワード" %>
+      <%= f.password_field :family_password, autocomplete: "new-password" %>
+      <small><%= User::FAMILY_PASSWORD_MIN %>文字以上。MOGA のパスワードとは、必ず別のものにしてください。</small>
+    </div>
+
+    <div class="form__field">
+      <%= f.label :family_password_confirmation, "MOGA の家族用パスワード（確認）" %>
+      <%= f.password_field :family_password_confirmation, autocomplete: "new-password" %>
+    </div>
+
+    <%= f.submit "決める", class: "button button--primary" %>
+  <% end %>
+
+  <% if current_user.family_view_open? %>
+    <%= button_to "家族の入口を閉じる", family_view_path, method: :delete, class: "button button--secondary",
+                  form: { data: { turbo_confirm: "家族の入口を閉じますか？ 住所とパスワードが消え、家族は入れなくなります" } } %>
+  <% end %>
+
+  <p><%= link_to "Home へ戻る", home_path %></p>
+</main>

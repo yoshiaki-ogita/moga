@@ -18,6 +18,8 @@ ja:
         password: パスワード
         password_confirmation: パスワード（確認）
         terms_agreement: 利用規約とプライバシーポリシーへの同意
+        family_password: MOGA の家族用パスワード
+        family_password_confirmation: MOGA の家族用パスワード（確認）
       phase:
         code: 記号
         name: 大窓の名前

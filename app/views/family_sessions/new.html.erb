@@ -1,0 +1,19 @@
+<% content_for(:title, "家族の入口｜MOGA") %>
+
+<main class="form-page">
+  <h1 class="form-page__title">家族の入口</h1>
+
+  <p><strong><%= @owner.name %></strong> の MOGA を、見るだけで開きます。</p>
+  <p>LINE で届いた「MOGA の家族用パスワード」を入れて、「開く」を押してください。</p>
+
+  <%= form_with url: family_entrance_path(params[:token]), class: "form" do |f| %>
+    <div class="form__field">
+      <%= f.label :family_password, "MOGA の家族用パスワード" %>
+      <%= f.password_field :family_password, autocomplete: "current-password" %>
+    </div>
+
+    <%= f.submit "開く", class: "button button--primary" %>
+  <% end %>
+
+  <p class="form-page__note">見るだけです。書き込みや消すことはできません。この住所とパスワードは、家族の外には出さないでください。</p>
+</main>

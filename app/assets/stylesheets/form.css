@@ -166,3 +166,44 @@ fieldset.form__field input[type="radio"] {
 .site-footer a {
   color: #5b7fa3;
 }
+
+/* 家族が見るだけの入口（2026-12-28）。帯はお試しの帯（top.css）を、空色に塗り替える */
+.demo-banner.family-banner {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: #e8f1fb;
+  border-bottom-color: #b6d2ef;
+  color: #0d3c61;
+}
+
+.family-view__box {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid #b6d2ef;
+  border-radius: 8px;
+  background: #f5f9fe;
+}
+
+.family-view__heading {
+  margin: 20px 0 8px;
+  font-size: 1.1rem;
+  color: #0d3c61;
+}
+
+.family-view__url {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #d6e4f2;
+  font-family: monospace;
+  word-break: break-all;
+}
+
+.family-view__notes {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+}
+
+.family-view__closed {
+  margin: 16px 0;
+  color: #5b6b7a;
+}
