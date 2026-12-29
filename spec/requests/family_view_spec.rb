@@ -156,6 +156,23 @@ RSpec.describe "家族が見るだけの入口", type: :request do
       end
     end
 
+    it "家族として入っている時に、同じ住所でもう一度「開く」を押しても入り直せる" do
+      enter_as_family
+      get family_entrance_path(owner.family_view_token)
+      enter_as_family
+      expect(response).to redirect_to(home_path)
+      follow_redirect!
+      expect(response.body).to include("ようこそ。おぎでん の MOGA です（見るだけ）")
+    end
+
+    it "お試し中の人も、家族の入口から入れる" do
+      post demo_session_path
+      enter_as_family
+      expect(response).to redirect_to(home_path)
+      follow_redirect!
+      expect(response.body).to include("おぎでん の MOGA を、家族として見ています（見るだけ）。")
+    end
+
     it "家族もログアウトはできる" do
       enter_as_family
       delete logout_path
