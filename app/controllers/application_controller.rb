@@ -8,10 +8,11 @@ class ApplicationController < ActionController::Base
   helper_method :current_user, :logged_in?, :demo?, :family?, :read_only?
 
   # お試し中に許す書き込み：ログアウト、ログイン、お試しに入り直す、新しく登録する
-  DEMO_ALLOWED = %w[sessions#destroy sessions#create demo_sessions#create users#create].freeze
+  DEMO_ALLOWED = %w[sessions#destroy sessions#create demo_sessions#create users#create family_sessions#create].freeze
 
-  # 家族が見るだけの入口で入った人に許す書き込み：ログアウトだけ
-  FAMILY_ALLOWED = %w[sessions#destroy].freeze
+  # 家族が見るだけの入口で入った人に許す書き込み：ログアウトと、家族の入口に入り直すこと
+  #   （同じ住所をもう一度開いて「開く」を押した時に止めない。2026-12-30 作者の試しで見つかった）
+  FAMILY_ALLOWED = %w[sessions#destroy family_sessions#create].freeze
 
   # 家族の札が古くなっていないか（入口を閉じた・家族用パスワードを変えた時は外に出す）
   before_action :expire_stale_family_view
